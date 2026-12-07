@@ -1,0 +1,12 @@
+{
+  "name": "Deen The Bookman",
+  "short_name": "Bookman",
+  "description": "A legacy of books since 1983",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#114750",
+  "icons": [
+    { "src": "images/logo-emblem.png", "sizes": "600x600", "type": "image/png", "purpose": "any" }
+  ]
+}
