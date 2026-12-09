@@ -26,7 +26,7 @@ class HomeController extends Controller
             'usedBooks' => $base()->where('condition', 'used')->where('stock', '>', 0)->latest()->take(12)->get(),
             'bargains' => $base()->where('condition', 'bargain')->where('stock', '>', 0)->latest()->take(12)->get(),
             'testimonials' => Testimonial::where('is_active', true)->orderBy('sort_order')->latest()->take(9)->get(),
-            'posts' => Post::published()->take(3)->get(),
+            'posts' => Post::published()->take(4)->get(),
             'bookCount' => Book::active()->count(),
         ]);
     }

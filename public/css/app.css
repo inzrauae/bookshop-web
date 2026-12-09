@@ -1390,3 +1390,32 @@ body.lock { overflow: hidden; }
 @media (max-width: 768px) { .footer__contact li { justify-content: center; text-align: left; } }
 .footer__contact li > span { display: grid; gap: 4px; }
 .footer .footer__contact a.inline-link { padding: 0; } .footer .footer__contact a.inline-link:hover { padding-left: 0; }
+
+/* ---------- Rich descriptions, sale & tags ---------- */
+.prose .ql-align-center { text-align: center; }
+.prose .ql-align-right { text-align: right; }
+.prose .ql-align-justify { text-align: justify; }
+.prose ul, .prose ol { padding-left: 22px; margin: 0 0 14px; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin: 4px 0; }
+.prose blockquote { margin: 0 0 14px; padding: 10px 16px; border-left: 4px solid var(--gold); background: var(--cream); border-radius: 0 10px 10px 0; color: var(--teal-900); }
+.prose a { color: var(--teal-700); text-decoration: underline; }
+.prose h3 { font-family: var(--serif); color: var(--teal-900); margin: 18px 0 8px; }
+.prose p:empty { display: none; }
+.product__short { margin: -4px 0 18px; padding: 14px 16px; border-radius: 14px; background: #f7f9f9; border: 1px solid #e8eeee; font-size: 14.5px; }
+.product__short > :last-child { margin-bottom: 0; }
+.product__short p { margin: 0 0 6px; }
+.sale-ends { margin: -8px 0 16px; color: #b3261e; font-size: 13.5px; font-weight: 500; }
+.sale-ends i { margin-right: 4px; }
+.sale-tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 50px; background: #b3261e; color: #fff; font-size: 11px; font-weight: 600; vertical-align: middle; }
+.tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.tag-list .tag-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 50px; background: var(--cream); color: var(--teal-800); font-size: 13px; font-weight: 500; border: 1px solid #efe3c8; transition: .2s; }
+.tag-list .tag-chip i { color: var(--gold); font-size: 11px; }
+.tag-list .tag-chip:hover { background: var(--teal-800); color: #fff; border-color: var(--teal-800); }
+/* Homepage: 4 latest posts as 4 / 2 / 1 columns (never 3 + 1 orphan) */
+.post-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1199px) { .post-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .post-grid--4 { grid-template-columns: 1fr; } }
+/* Keep slider arrows inside the window when the content is nearly full-width */
+@media (max-width: 1440px) and (min-width: 769px) { .carousel__nav { inset: 0 -4px; } }

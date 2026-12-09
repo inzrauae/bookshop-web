@@ -11,7 +11,7 @@
     $pageTitle = trim($__env->yieldContent('title'));
     $fullTitle = $pageTitle ? $pageTitle . ' | ' . $siteName : $siteName . ' — ' . setting('tagline');
     $metaDesc = trim($__env->yieldContent('meta_description')) ?: setting('meta_description');
-    $ogImage = trim($__env->yieldContent('og_image')) ?: asset('images/hero-books.jpg');
+    $ogImage = trim($__env->yieldContent('og_image')) ?: asset('images/hero-colombo-bookshop.jpg');
   @endphp
   <title>{{ $fullTitle }}</title>
   <meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($metaDesc), 300) }}">

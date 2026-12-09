@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\Category;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class ShopController extends Controller
@@ -31,6 +32,11 @@ class ShopController extends Controller
         $max = is_numeric($request->query('max')) ? max(0, (int) $request->query('max')) : null;
         $inStock = $request->boolean('in_stock');
         $catSlug = $category?->slug ?? (is_string($request->query('category')) ? $request->query('category') : null);
+        $tag = is_string($request->query('tag')) && $request->query('tag') !== '' ? Tag::where('slug', $request->query('tag'))->first() : null;
+        if ($request->filled('tag') && ! $tag) {
+            abort(404);
+        }
+        [$priceSql, $priceBindings] = Book::currentPriceSql();
 
         $query = Book::active()->with('category')->search($q);
 
@@ -39,14 +45,17 @@ class ShopController extends Controller
         } elseif ($catSlug) {
             $query->whereHas('category', fn ($c) => $c->where('slug', $catSlug));
         }
+        if ($tag) {
+            $query->whereHas('tags', fn ($t) => $t->whereKey($tag->id));
+        }
         if ($condition) {
             $query->where('condition', $condition);
         }
         if ($min !== null) {
-            $query->where('price', '>=', $min);
+            $query->whereRaw("$priceSql >= ?", [...$priceBindings, $min]);
         }
         if ($max !== null && $max > 0) {
-            $query->where('price', '<=', $max);
+            $query->whereRaw("$priceSql <= ?", [...$priceBindings, $max]);
         }
         if ($inStock) {
             $query->where('stock', '>', 0);
@@ -59,8 +68,8 @@ class ShopController extends Controller
         }
 
         match ($sort) {
-            'price_asc' => $query->orderBy('price')->orderBy('id'),
-            'price_desc' => $query->orderByDesc('price')->orderBy('id'),
+            'price_asc' => $query->orderByRaw("$priceSql asc", $priceBindings)->orderBy('id'),
+            'price_desc' => $query->orderByRaw("$priceSql desc", $priceBindings)->orderBy('id'),
             'title' => $query->orderBy('title'),
             'popular' => $query->orderByDesc('views')->orderByDesc('id'),
             default => $query->orderByDesc('created_at')->orderByDesc('id'),
@@ -69,14 +78,15 @@ class ShopController extends Controller
         $books = $query->paginate(16)->withQueryString();
 
         $title = $category?->name
-            ?? ($q !== '' ? 'Search results for “' . $q . '”' : ($condition ? Book::CONDITIONS[$condition] . ' Books' : 'All Books'));
+            ?? ($tag ? 'Tagged “' . $tag->name . '”'
+            : ($q !== '' ? 'Search results for “' . $q . '”' : ($condition ? Book::CONDITIONS[$condition] . ' Books' : 'All Books')));
 
         return view('shop.index', [
             'books' => $books,
             'categories' => Category::active()->withCount(['books' => fn ($b) => $b->where('is_active', true)])->get(),
             'currentCategory' => $category,
             'catSlug' => $catSlug,
-            'filters' => compact('q', 'condition', 'sort', 'min', 'max', 'inStock'),
+            'filters' => compact('q', 'condition', 'sort', 'min', 'max', 'inStock') + ['tag' => $tag?->slug],
             'sorts' => self::SORTS,
             'pageTitle' => $title,
         ]);
@@ -104,7 +114,7 @@ class ShopController extends Controller
             ->when($book->category_id, fn ($q) => $q->where('category_id', $book->category_id))
             ->inRandomOrder()->take(8)->get();
 
-        $book->load('category');
+        $book->load('category', 'tags');
 
         return view('shop.show', [
             'book' => $book,
@@ -121,12 +131,12 @@ class ShopController extends Controller
         }
 
         $books = Book::active()->search($q)->orderByDesc('views')->take(6)
-            ->get(['id', 'title', 'slug', 'author', 'price', 'image', 'condition']);
+            ->get(['id', 'title', 'slug', 'author', 'price', 'sale_price', 'sale_starts_at', 'sale_ends_at', 'image', 'condition']);
 
         return response()->json($books->map(fn (Book $b) => [
             'title' => $b->title,
             'author' => $b->author,
-            'price' => lkr($b->price),
+            'price' => lkr($b->currentPrice()),
             'condition' => $b->conditionLabel(),
             'image' => $b->imageUrl(),
             'url' => route('shop.show', $b),

@@ -23,7 +23,7 @@
                 <h3><a href="{{ route('shop.show', $line->book) }}">{{ $line->book->title }}</a></h3>
                 @if ($line->book->author)<p class="muted">{{ $line->book->author }}</p>@endif
                 <span class="cond cond--{{ $line->book->condition }} cond--inline">{{ $line->book->conditionLabel() }}</span>
-                <p class="cart-item__unit">{{ lkr($line->book->price) }} each</p>
+                <p class="cart-item__unit">{{ lkr($line->book->currentPrice()) }} each @if ($line->book->isOnSale())<span class="sale-tag">Sale</span>@endif</p>
               </div>
               <form method="POST" action="{{ route('cart.update', $line->book->id) }}" class="cart-item__qty">
                 @csrf @method('PATCH')

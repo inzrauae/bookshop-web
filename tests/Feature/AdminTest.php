@@ -195,9 +195,9 @@ class AdminTest extends TestCase
 
     public function test_posts_and_testimonials_crud(): void
     {
-        $this->actingAs($this->admin)->post('/admin/posts', ['title' => 'Hello Readers', 'body' => "Para one.\n\nPara <b>two</b>.", 'is_published' => '1'])
+        $this->actingAs($this->admin)->post('/admin/posts', ['title' => 'Hello Readers', 'body' => '<p>Para one.</p><p>Para <b>two</b>.<script>alert(1)</script></p>', 'is_published' => '1'])
             ->assertRedirect('/admin/posts');
-        $this->get('/blog/hello-readers')->assertOk()->assertSee('Para one.')->assertSee('&lt;b&gt;two&lt;/b&gt;', false);
+        $this->get('/blog/hello-readers')->assertOk()->assertSee('Para one.')->assertSee('<b>two</b>', false)->assertDontSee('alert(1)', false);
 
         $post = Post::where('slug', 'hello-readers')->first();
         $this->actingAs($this->admin)->put('/admin/posts/' . $post->id, ['title' => 'Hello Readers', 'body' => 'x', 'is_published' => '0']);

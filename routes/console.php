@@ -19,3 +19,10 @@ Artisan::command('shop:admin {email} {--name=Admin} {--password=}', function (st
 
     return 0;
 })->purpose('Create or promote an admin user');
+
+Artisan::command('shop:admin-exists', function () {
+    $exists = User::where('is_admin', true)->exists();
+    $this->line($exists ? 'yes' : 'no');
+
+    return $exists ? 0 : 1;
+})->purpose('Exit code 0 when at least one admin account exists (used by deploy.sh)');

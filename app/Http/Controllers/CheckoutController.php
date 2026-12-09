@@ -118,7 +118,7 @@ class CheckoutController extends Controller
                 throw ValidationException::withMessages(['cart' => $problems ?: ['Your cart is empty.']]);
             }
 
-            $subtotal = array_sum(array_map(fn ($l) => $l[0]->price * $l[1], $lines));
+            $subtotal = array_sum(array_map(fn ($l) => $l[0]->currentPrice() * $l[1], $lines));
             $shipping = Cart::shippingFor($subtotal);
 
             $order = Order::create([
@@ -145,9 +145,9 @@ class CheckoutController extends Controller
                     'book_id' => $book->id,
                     'title' => $book->title,
                     'condition' => $book->condition,
-                    'price' => $book->price,
+                    'price' => $book->currentPrice(),
                     'quantity' => $qty,
-                    'line_total' => $book->price * $qty,
+                    'line_total' => $book->currentPrice() * $qty,
                 ]);
                 $book->decrement('stock', $qty);
             }

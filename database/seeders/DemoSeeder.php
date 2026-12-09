@@ -69,21 +69,14 @@ class DemoSeeder extends Seeder
             ]);
         }
 
-        $posts = [
-            ['How we grade our used books', 'Every pre-loved book on our shelves is checked page by page. Here is what “Like new”, “Very good”, “Good” and “Fair” mean when you shop with us.',
-                "When you buy a used book from Deen The Bookman, you should know exactly what will arrive at your door.\n\nLike new — no visible wear, clean pages, tight binding.\n\nVery good — light shelf wear on the cover, clean pages.\n\nGood — some wear, maybe a name inside the cover or a few pencil marks that can be erased.\n\nFair — a well-loved reading copy. Every page is present and readable.\n\nIf you are unsure about a copy, message us on WhatsApp and we will gladly send you photos."],
-            ['10 books every young reader should own', 'A shortlist of timeless titles to start a child’s home library — and keep them reading for years.',
-                "Building a home library is one of the best gifts you can give a child. Start with picture books that invite you to read aloud together, then move to early chapter books and timeless classics.\n\nVisit our Children's Books section for new, used and bargain copies of many favourites, and ask us for age-based recommendations any time."],
-            ['Why bargain books are the smartest way to build a library', 'Remainders, overstock and gently used titles — what “bargain” means and why it is great value.',
-                "Bargain books are brand new or nearly new titles that publishers or shops have in surplus. Some carry a small remainder mark on the edge, others have a slight cover crease — but the reading experience is exactly the same.\n\nThat means you can buy two or three books for the price of one. Browse our Bargain section — new finds are added every week."],
-        ];
+        $posts = Content\BlogPosts::all();
         foreach ($posts as $i => [$title, $excerpt, $body]) {
             Post::firstOrCreate(['slug' => Str::slug($title)], [
                 'title' => $title,
                 'excerpt' => $excerpt,
                 'body' => $body,
                 'is_published' => true,
-                'published_at' => now()->subDays(($i + 1) * 5),
+                'published_at' => now()->subDays($i * 6 + 2),
             ]);
         }
 

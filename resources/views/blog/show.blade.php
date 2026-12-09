@@ -11,11 +11,7 @@
   <section class="container article-layout">
     <article class="card article">
       @if ($post->imageUrl())<img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" class="article__img">@endif
-      <div class="prose">
-        @foreach (preg_split("/\R{2,}/", trim($post->body)) as $para)
-          <p>{!! nl2br(e($para)) !!}</p>
-        @endforeach
-      </div>
+      <div class="prose">{!! $post->bodyHtml() !!}</div>
       <div class="share">
         <span>Share:</span>
         <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(route('blog.show', $post)) }}" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="fa-brands fa-facebook-f"></i></a>

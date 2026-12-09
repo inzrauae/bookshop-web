@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+  @stack('head')
   <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ @filemtime(public_path('css/admin.css')) }}">
 </head>
 <body>
@@ -45,7 +46,7 @@
   <div class="main">
     <header class="topbar">
       <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-      <h1>@yield('title', 'Dashboard')</h1>
+      <h1>@yield('title', 'Dashboard') @yield('title_badge')</h1>
       <div class="topbar__right">@yield('actions')</div>
     </header>
 
@@ -66,6 +67,7 @@
     </div>
   </div>
 
+  @stack('scripts')
   <script src="{{ asset('js/admin.js') }}?v={{ @filemtime(public_path('js/admin.js')) }}" defer></script>
 </body>
 </html>

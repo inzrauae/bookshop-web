@@ -3,7 +3,7 @@
 @section('content')
   {{-- ===== HERO ===== --}}
   <section class="hero">
-    <div class="hero__bg" style="--hero-img:url('{{ asset('images/hero-books.jpg') }}')"></div>
+    <div class="hero__bg" style="--hero-img:url('{{ asset('images/hero-colombo-bookshop.jpg') }}')"></div>
 
     <button type="button" class="hero__arrow hero__arrow--prev" id="prevSlide" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
     <button type="button" class="hero__arrow hero__arrow--next" id="nextSlide" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
@@ -95,7 +95,8 @@
       <h2>New, Used &amp; Bargain</h2>
       <p>Three ways to find your next favourite read — every copy handpicked by us.</p>
     </div>
-    <div class="collections__grid">
+    <img src="{{ asset('images/book-collections.jpg') }}" alt="New, used and bargain books on a teak table" loading="lazy" width="1536" height="1024" style="width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:16px;margin-bottom:24px">
+<div class="collections__grid">
       <a href="{{ route('shop.index', ['condition' => 'new']) }}" class="collection collection--teal reveal">
         <span class="collection__tag">Fresh Stock</span>
         <i class="fa-solid fa-book"></i>
@@ -165,7 +166,7 @@
   <section class="legacy container" id="about">
     <div class="legacy__media reveal">
       <div class="legacy__frame">
-        <img src="{{ asset('images/logo-emblem.png') }}" alt="{{ setting('site_name') }} emblem" loading="lazy">
+        <img src="{{ asset('images/bookshop-story.jpg') }}" alt="Vintage books in a Sri Lankan inspired reading room" loading="lazy">
       </div>
       <div class="legacy__badge">
         <strong>40+</strong>
@@ -255,7 +256,7 @@
       <div><p class="kicker">FROM THE BLOG</p><h2>Reading Notes</h2></div>
       <a href="{{ route('blog.index') }}" class="link-arrow">All articles <i class="fa-solid fa-arrow-right"></i></a>
     </div>
-    <div class="post-grid">
+    <div class="post-grid post-grid--4">
       @foreach ($posts as $post)
         @include('blog._card', ['post' => $post])
       @endforeach

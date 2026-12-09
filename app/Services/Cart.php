@@ -101,7 +101,7 @@ class Cart
                 continue;
             }
             $clean[$id] = $qty;
-            $lines->push((object) ['book' => $book, 'qty' => $qty, 'total' => $book->price * $qty]);
+            $lines->push((object) ['book' => $book, 'qty' => $qty, 'total' => $book->currentPrice() * $qty]);
         }
 
         if ($clean !== $items) {

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Support\Slug;
 use App\Support\Uploads;
+use App\Support\Html;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
@@ -73,6 +74,10 @@ class PostController extends Controller
             'is_published' => ['nullable', 'boolean'],
         ]);
         unset($data['image']);
+        $data['body'] = Html::clean($data['body']);
+        if ($data['body'] === null) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['body' => 'Please write the article.']);
+        }
         $data['is_published'] = $request->boolean('is_published');
         $data['published_at'] = $data['published_at'] ?? now();
 

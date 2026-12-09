@@ -2,6 +2,8 @@
 
 @section('title', $post->exists ? 'Edit Post' : 'New Post')
 
+@include('admin.partials.rich-editor-assets')
+
 @section('content')
   <form method="POST" action="{{ $post->exists ? route('admin.posts.update', $post->id) : route('admin.posts.store') }}" enctype="multipart/form-data" class="form-layout">
     @csrf
@@ -17,8 +19,8 @@
       </div>
       <div class="field">
         <label for="body">Article *</label>
-        <textarea id="body" name="body" rows="16" required>{{ old('body', $post->body) }}</textarea>
-        <small class="muted">Plain text. Leave a blank line between paragraphs.</small>
+        <textarea id="body" name="body" rows="16" data-rich="full">{{ old('body', $post->exists ? $post->bodyHtml() : '') }}</textarea>
+        <small class="muted">Use the H2 / H3 menu for section headings, and lists and quotes to break up long text.</small>
       </div>
     </div>
     <div class="form-side">

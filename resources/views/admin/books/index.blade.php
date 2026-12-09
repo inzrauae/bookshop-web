@@ -45,7 +45,8 @@
                 <td><a href="{{ route('admin.books.edit', $b->id) }}"><strong>{{ $b->title }}</strong></a><br><small class="muted">{{ $b->author }}</small></td>
                 <td>{{ $b->category?->name ?? '—' }}</td>
                 <td><span class="badge badge--{{ $b->condition }}">{{ $b->conditionLabel() }}</span></td>
-                <td>{{ lkr($b->price) }}@if ($b->compare_price)<br><del class="muted small">{{ lkr($b->compare_price) }}</del>@endif</td>
+                <td>{{ lkr($b->currentPrice()) }}@if ($b->wasPrice())<br><del class="muted small">{{ lkr($b->wasPrice()) }}</del>@endif
+                  @if ($b->isOnSale())<br><span class="badge-sale">Sale{{ $b->sale_ends_at ? ' · ends ' . $b->sale_ends_at->format('j M') : '' }}</span>@elseif ($b->saleIsScheduled())<br><span class="muted small">Sale from {{ $b->sale_starts_at->format('j M') }}</span>@endif</td>
                 <td><span class="badge {{ $b->stock <= 0 ? 'badge--red' : ($b->stock <= 2 ? 'badge--gold' : 'badge--green') }}">{{ $b->stock }}</span></td>
                 <td>
                   @if ($b->is_active)<span class="badge badge--green">Visible</span>@else<span class="badge">Hidden</span>@endif

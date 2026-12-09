@@ -59,8 +59,8 @@ img { max-width: 100%; }
 
 /* panels */
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; min-width: 0; }
-.panel h2 { font-size: 16px; font-weight: 600; color: var(--teal-900); margin-bottom: 14px; display: flex; gap: 10px; align-items: center; }
-.panel h2 i { color: var(--gold); }
+.panel > h2 { font-size: 16px; font-weight: 600; color: var(--teal-900); margin-bottom: 14px; display: flex; gap: 10px; align-items: center; }
+.panel > h2 i { color: var(--gold); }
 .panel__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
 .panel__head h2 { margin: 0; }
 .panel p + p { margin-top: 10px; }
@@ -194,3 +194,58 @@ input[type=file] { font-size: 13px; width: 100%; margin-bottom: 6px; }
 }
 .panel + .panel, .panel + .grid-2, .grid-2 + .panel, .grid-2 + .grid-2 { margin-top: 20px; }
 .form-side > *, .grid-2 > * { margin-top: 0 !important; }
+
+/* ---------- Book form: status, prices, schedule, tags, rich editor ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.status-pill { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #fff; }
+.status-pill--online { background: #22a559; }
+.status-pill--hidden { background: #8a979a; }
+.btn--view { background: #f0521f; color: #fff; }
+.btn--view:hover { background: #d8461a; color: #fff; }
+.form-main { min-width: 0; }
+.input-prefix { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.input-prefix span { display: grid; place-items: center; padding: 0 12px; background: var(--bg); color: var(--muted); font-size: 13px; font-weight: 600; border-right: 1px solid var(--line); }
+.input-prefix input { border: 0 !important; border-radius: 0 !important; flex: 1; min-width: 0; box-shadow: none !important; }
+.input-prefix:focus-within { border-color: var(--teal-600); }
+.label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.link-btn { background: none; border: 0; padding: 0; color: #1a9a4b; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+.link-btn:hover { text-decoration: underline; }
+.schedule { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; padding: 12px; border-radius: 10px; background: var(--cream); }
+.schedule[hidden] { display: none; }
+.schedule .field { margin: 0; }
+.ok-note { color: #1a9a4b; font-weight: 500; }
+
+.tags-input { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: text; }
+.tags-input:focus-within { border-color: var(--teal-600); }
+.tags-input input { flex: 1; min-width: 140px; border: 0 !important; padding: 6px 4px !important; box-shadow: none !important; outline: none; background: transparent; }
+.tag-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 10px; border-radius: 6px; background: var(--teal-800); color: #fff; font-size: 13px; line-height: 1.3; }
+.tag-chip button { background: none; border: 0; color: #fff; opacity: .75; font-size: 16px; line-height: 1; width: 22px; height: 22px; border-radius: 4px; cursor: pointer; }
+.tag-chip button:hover { opacity: 1; background: rgba(255,255,255,.15); }
+
+.rich { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.rich .ql-toolbar.ql-snow { border: 0; border-bottom: 1px solid var(--line); background: #f7f8f8; padding: 8px; display: flex; flex-wrap: wrap; gap: 2px; font-family: inherit; }
+.rich .ql-toolbar.ql-snow .ql-formats { margin-right: 8px; }
+.rich .ql-toolbar button { width: 32px; height: 30px; padding: 4px 6px; border-radius: 6px; }
+.rich .ql-toolbar button:hover, .rich .ql-toolbar button.ql-active { background: #e9eded; }
+.rich .ql-toolbar button i { font-size: 13px; color: #444; }
+.rich .ql-container.ql-snow { border: 0; font-family: inherit; font-size: 15px; }
+.rich .ql-editor { min-height: 160px; max-height: 480px; overflow-y: auto; line-height: 1.65; color: var(--ink); }
+.rich .ql-editor.ql-blank::before { color: #9aa5a8; font-style: normal; }
+.rich .ql-snow .ql-tooltip { z-index: 5; border-radius: 8px; }
+.rich.is-full { position: fixed; inset: 0; z-index: 1000; border-radius: 0; display: flex; flex-direction: column; }
+.rich.is-full .ql-container { flex: 1; overflow: hidden; }
+.rich.is-full .ql-editor { max-height: none; height: 100%; max-width: 860px; margin: 0 auto; padding: 32px 24px; font-size: 16px; }
+.rich.is-full .ql-fullscreen i::before { content: "\f066"; }
+body.rich-full { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .schedule { grid-template-columns: 1fr; }
+  .rich .ql-toolbar button { width: 36px; height: 34px; }
+}
+.badge-sale { display: inline-block; margin-top: 3px; padding: 1px 8px; border-radius: 50px; background: #fde8e6; color: #b3261e; font-size: 11px; font-weight: 600; }
+.schedule { grid-template-columns: 1fr; } .schedule input { width: 100%; min-width: 0; box-sizing: border-box; }
+/* Headings inside the editor must stay block-level (Quill relies on it when loading content) */
+.rich h2, .rich h3 { display: block; margin: 0; font-weight: 600; color: var(--ink); }
+.rich .ql-editor h2 { font-size: 1.4em; margin: .6em 0 .3em; }
+.rich .ql-editor h3 { font-size: 1.2em; margin: .5em 0 .25em; }
+.rich .ql-picker.ql-header { width: 110px; }

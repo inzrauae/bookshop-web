@@ -25,6 +25,7 @@
       </div>
       <form method="GET" action="{{ $baseUrl }}" class="filters">
         @if ($filters['q'] !== '')<input type="hidden" name="q" value="{{ $filters['q'] }}">@endif
+        @if ($filters['tag'])<input type="hidden" name="tag" value="{{ $filters['tag'] }}">@endif
         <input type="hidden" name="sort" value="{{ $filters['sort'] }}">
 
         <div class="filter-group">

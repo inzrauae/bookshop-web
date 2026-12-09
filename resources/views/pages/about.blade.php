@@ -8,7 +8,7 @@
   <section class="legacy container">
     <div class="legacy__media reveal">
       <div class="legacy__frame">
-        <img src="{{ asset('images/logo-emblem.png') }}" alt="{{ setting('site_name') }} emblem">
+        <img src="{{ asset('images/bookshop-story.jpg') }}" alt="Vintage books in a Sri Lankan inspired reading room">
       </div>
       <div class="legacy__badge"><strong>40+</strong><span>Years of books<br>in Colombo</span></div>
     </div>

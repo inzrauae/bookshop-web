@@ -7,6 +7,83 @@ You need:
 - PHP 8.2 or newer
 - MySQL or MariaDB
 
+There are two ways to deploy:
+
+- **cPanel Terminal (fastest):** follow the next section, "Deploy with cPanel Terminal".
+- **No Terminal:** skip that section and follow steps 1–7, which use File Manager and the `/install` page.
+
+---
+
+## Deploy with cPanel Terminal
+
+`deploy.sh`, included in the zip, does the server work for you:
+
+- checks the PHP version and extensions;
+- creates `.env` and the app key;
+- sets folder permissions;
+- creates the database tables and categories;
+- creates your admin account;
+- turns on caching.
+
+It is safe to run again after every update.
+
+**A. On your computer.** In PowerShell, in the project folder, run `.\build-deploy.ps1`. This creates `build\deenthebookman-deploy.zip`. You can ignore the two keys it prints: the script creates the key on the server.
+
+**B. In cPanel**
+
+1. In **MultiPHP Manager**, set your domain to **PHP 8.2** or newer.
+2. In **MySQL® Database Wizard**, create a database and a user, and give the user **ALL PRIVILEGES**. Write down the full names (e.g. `cpuser_bookshop`) and the password.
+3. In **File Manager**, upload `deenthebookman-deploy.zip` to your **home folder**, the one that contains `public_html`.
+
+**C. In cPanel → Terminal**, run:
+
+```bash
+mkdir -p ~/deenthebookman
+cd ~/deenthebookman
+unzip -q -o ~/deenthebookman-deploy.zip
+rm ~/deenthebookman-deploy.zip
+
+bash deploy.sh          # first run: creates .env and stops
+nano .env               # fill in the settings below, then save: Ctrl+O, Enter, Ctrl+X
+bash deploy.sh --demo   # --demo adds sample books/posts/reviews; leave it out for an empty shop
+```
+
+In `.env`, set at least these values:
+
+- `APP_URL=https://www.deenthebookman.lk`
+- `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
+- the `MAIL_*` lines (see step 5)
+- if SSL is not active yet: `SESSION_SECURE_COOKIE=false`
+
+The second run asks for the **admin email** and a **password** (at least 8 characters). The password is hidden while you type.
+
+**D. Point the domain at the `public` folder.** Pick one:
+
+- **Recommended:** go to **cPanel → Domains → Manage**, set the Document Root to `deenthebookman/public`, and save.
+- **If the document root can't be changed** (common for the main domain), replace `public_html` with a link in Terminal:
+
+  ```bash
+  mv ~/public_html ~/public_html_old
+  ln -s ~/deenthebookman/public ~/public_html
+  ```
+
+  If the site shows "403 Forbidden" after this, your host blocks symlinks. Undo it with `rm ~/public_html && mv ~/public_html_old ~/public_html`, then use Option B in step 4 instead.
+
+Open your domain. The shop and `/admin` should work straight away.
+
+> **If `deploy.sh` says PHP is too old:** cPanel's Terminal sometimes runs an older PHP than your website. The script searches for PHP 8.2+ automatically. You can also choose it yourself:
+> `PHP=/opt/cpanel/ea-php82/root/usr/bin/php bash deploy.sh`
+
+**Updating later via Terminal:**
+
+```bash
+cd ~/deenthebookman
+unzip -q -o ~/deenthebookman-deploy.zip && rm ~/deenthebookman-deploy.zip
+bash deploy.sh
+```
+
+Your `.env`, photos and database are kept.
+
 ---
 
 ## 1. Build the upload zip (on your computer)
@@ -186,8 +263,8 @@ php artisan view:cache
 
 1. Build a new zip with `.\build-deploy.ps1`.
 2. Upload it and extract it over the old files. Your `.env`, uploaded photos and database are not in the zip, so they are kept.
-3. If the update includes database changes, run `php artisan migrate --force` in cPanel Terminal.
-4. If you used step 8, run `php artisan optimize:clear` once.
+3. If you have cPanel Terminal, run `bash deploy.sh` in the project folder. It updates the database and refreshes the caches.
+4. Without Terminal, there's nothing more to do unless the update changes the database. In that case, ask your host to run `php artisan migrate --force` for you.
 
 ---
 

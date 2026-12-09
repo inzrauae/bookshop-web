@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $book->title . ($book->author ? ' by ' . $book->author : ''))
-@section('meta_description', \Illuminate\Support\Str::limit(trim(strip_tags($book->description)) ?: $book->title . ' — ' . $book->conditionLabel() . ' copy for ' . lkr($book->price) . ' at ' . setting('site_name'), 160))
+@section('meta_description', \Illuminate\Support\Str::limit($book->plainDescription() ?: $book->title . ' — ' . $book->conditionLabel() . ' copy for ' . lkr($book->currentPrice()) . ' at ' . setting('site_name'), 160))
 @if ($book->imageUrl())
   @section('og_image', $book->imageUrl())
 @endif
@@ -13,13 +13,13 @@
   '@type' => 'Product',
   'name' => $book->title,
   'image' => $book->imageUrl() ?: asset('images/logo-emblem.png'),
-  'description' => \Illuminate\Support\Str::limit(strip_tags((string) $book->description), 300),
+  'description' => \Illuminate\Support\Str::limit($book->plainDescription(), 300),
   'sku' => $book->isbn ?: 'BOOK-' . $book->id,
   'brand' => ['@type' => 'Brand', 'name' => $book->publisher ?: setting('site_name')],
   'offers' => [
     '@type' => 'Offer',
     'priceCurrency' => 'LKR',
-    'price' => $book->price,
+    'price' => $book->currentPrice(),
     'availability' => $book->stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
     'itemCondition' => $book->condition === 'new' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
     'url' => route('shop.show', $book),
@@ -61,12 +61,19 @@
       @if ($book->author)<p class="product__author">by <a href="{{ route('shop.index', ['q' => $book->author]) }}">{{ $book->author }}</a></p>@endif
 
       <div class="product__price">
-        <strong>{{ lkr($book->price) }}</strong>
-        @if ($book->compare_price && $book->compare_price > $book->price)
-          <del>{{ lkr($book->compare_price) }}</del>
-          <span class="save">You save {{ lkr($book->compare_price - $book->price) }}</span>
+        <strong>{{ lkr($book->currentPrice()) }}</strong>
+        @if ($book->wasPrice())
+          <del>{{ lkr($book->wasPrice()) }}</del>
+          <span class="save">You save {{ lkr($book->wasPrice() - $book->currentPrice()) }}</span>
         @endif
       </div>
+      @if ($book->isOnSale() && $book->sale_ends_at)
+        <p class="sale-ends"><i class="fa-regular fa-clock"></i> Sale price ends {{ $book->sale_ends_at->format('j M Y') }}</p>
+      @endif
+
+      @if ($book->shortDescriptionHtml())
+        <div class="prose product__short">{!! $book->shortDescriptionHtml() !!}</div>
+      @endif
 
       <div class="product__condition cond-box cond-box--{{ $book->condition }}">
         <i class="fa-solid {{ $book->condition === 'new' ? 'fa-certificate' : ($book->condition === 'used' ? 'fa-book-bookmark' : 'fa-tags') }}"></i>
@@ -99,7 +106,7 @@
       @endif
 
       <div class="product__actions">
-        <a href="{{ whatsapp_link('Hello, I would like to order: ' . $book->title . ' (' . $book->conditionLabel() . ', ' . lkr($book->price) . ') ' . route('shop.show', $book)) }}" target="_blank" rel="noopener" class="btn btn--whatsapp"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+        <a href="{{ whatsapp_link('Hello, I would like to order: ' . $book->title . ' (' . $book->conditionLabel() . ', ' . lkr($book->currentPrice()) . ') ' . route('shop.show', $book)) }}" target="_blank" rel="noopener" class="btn btn--whatsapp"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
         @auth
           <form method="POST" action="{{ route('account.wishlist.toggle', $book->id) }}" class="js-wishlist">
             @csrf
@@ -121,12 +128,8 @@
   <section class="container product-details">
     <div class="tabs-box">
       <h2>About this book</h2>
-      @if ($book->description)
-        <div class="prose">
-          @foreach (preg_split("/\R{2,}/", trim($book->description)) as $para)
-            <p>{!! nl2br(e($para)) !!}</p>
-          @endforeach
-        </div>
+      @if ($book->descriptionHtml())
+        <div class="prose">{!! $book->descriptionHtml() !!}</div>
       @else
         <p class="muted">No description yet. Message us on WhatsApp for more details about this copy.</p>
       @endif
@@ -143,6 +146,13 @@
         <dt>Condition</dt><dd>{{ $book->conditionLabel() }}</dd>
         @if ($book->category)<dt>Category</dt><dd><a href="{{ route('shop.category', $book->category) }}">{{ $book->category->name }}</a></dd>@endif
       </dl>
+      @if ($book->tags->isNotEmpty())
+        <div class="tag-list" aria-label="Tags">
+          @foreach ($book->tags as $t)
+            <a href="{{ route('shop.index', ['tag' => $t->slug]) }}" class="tag-chip"><i class="fa-solid fa-tag"></i> {{ $t->name }}</a>
+          @endforeach
+        </div>
+      @endif
     </div>
   </section>
 

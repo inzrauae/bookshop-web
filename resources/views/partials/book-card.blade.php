@@ -9,9 +9,9 @@
   <h4><a href="{{ route('shop.show', $book) }}">{{ $book->title }}</a></h4>
   @if ($book->author)<p class="book-card__author">{{ $book->author }}</p>@endif
   <div class="price">
-    {{ lkr($book->price) }}
-    @if ($book->compare_price && $book->compare_price > $book->price)
-      <del>{{ lkr($book->compare_price) }}</del>
+    {{ lkr($book->currentPrice()) }}
+    @if ($book->wasPrice())
+      <del>{{ lkr($book->wasPrice()) }}</del>
     @endif
   </div>
   @if ($book->stock > 0)
