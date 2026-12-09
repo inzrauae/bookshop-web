@@ -28,3 +28,4 @@ yarn-error.log
 /storage/app/installed.lock
 /database/database.sqlite
 /build
+/composer.phar

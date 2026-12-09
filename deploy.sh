@@ -48,6 +48,26 @@ if [ -n "$missing" ]; then
 fi
 green "2/7  PHP extensions OK"
 
+# 2b. PHP packages (vendor/). Missing after a GitHub clone; refreshed when composer.lock changes.
+if [ ! -f vendor/autoload.php ] || [ composer.lock -nt vendor/autoload.php ]; then
+  yellow "     Installing PHP packages with Composer (first time takes 1-2 minutes)..."
+  if command -v composer >/dev/null 2>&1 && php_ok php; then
+    COMPOSER_RUN=(composer)
+  else
+    if [ ! -f composer.phar ]; then
+      if command -v curl >/dev/null 2>&1; then
+        curl -sSfL -o composer.phar https://getcomposer.org/download/latest-stable/composer.phar
+      else
+        "$PHP" -r "copy('https://getcomposer.org/download/latest-stable/composer.phar', 'composer.phar');"
+      fi
+    fi
+    COMPOSER_RUN=("$PHP" composer.phar)
+  fi
+  "${COMPOSER_RUN[@]}" install --no-dev --optimize-autoloader --no-interaction --no-progress
+  touch vendor/autoload.php
+  green "     PHP packages installed"
+fi
+
 # 3. .env file
 if [ ! -f .env ]; then
   cp .env.example .env

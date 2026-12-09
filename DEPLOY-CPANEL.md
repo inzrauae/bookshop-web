@@ -14,7 +14,52 @@ There are two ways to deploy:
 
 ---
 
-## Deploy with cPanel Terminal
+## Deploy from GitHub with cPanel Terminal
+
+The server downloads the code from GitHub. `deploy.sh` then installs the PHP packages (Composer) and sets everything up.
+
+**1. Connect the server to GitHub.** You do this once; skip it if the repository is public. It gives the server a read-only key for this repository.
+
+```bash
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+ssh-keygen -t ed25519 -f ~/.ssh/github_deploy -N "" -C "cpanel-deploy"
+cat >> ~/.ssh/config <<'EOF'
+Host github.com
+  Hostname ssh.github.com
+  Port 443
+  User git
+  IdentityFile ~/.ssh/github_deploy
+  IdentitiesOnly yes
+EOF
+chmod 600 ~/.ssh/config
+cat ~/.ssh/github_deploy.pub
+```
+
+Copy the line that starts with `ssh-ed25519`. On GitHub, open the repository → **Settings → Deploy keys → Add deploy key**, paste it, leave "Allow write access" unticked, and save.
+
+**2. Download the code and install.**
+
+```bash
+git clone git@github.com:inzrauae/bookshop-web.git ~/deenthebookman
+cd ~/deenthebookman
+bash deploy.sh          # installs packages, creates .env, then stops
+nano .env               # set APP_URL, DB_DATABASE, DB_USERNAME, DB_PASSWORD (in quotes), MAIL_*
+bash deploy.sh --demo   # creates tables + admin account (leave out --demo for an empty shop)
+```
+
+For a **public** repository, use `git clone https://github.com/inzrauae/bookshop-web.git ~/deenthebookman` instead.
+
+**3. Point the domain at `deenthebookman/public`.** See step D below.
+
+**Updating later:** push your changes to GitHub, then run:
+
+```bash
+cd ~/deenthebookman && git pull && bash deploy.sh
+```
+
+---
+
+## Deploy with cPanel Terminal (zip upload)
 
 `deploy.sh`, included in the zip, does the server work for you:
 
