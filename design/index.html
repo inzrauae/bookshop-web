@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#114750" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bookman" />
+  <meta name="description" content="Deen The Bookman — a legacy of books since 1983. Islamic, educational and inspirational books delivered islandwide in Sri Lanka." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="images/logo-emblem.png" />
+  <link rel="apple-touch-icon" href="images/logo-emblem.png" />
+  <title>Deen The Bookman — A Legacy of Books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__info">
+        <span><i class="fa-solid fa-truck-fast"></i> Free Delivery Islandwide for Orders Over LKR 5,000</span>
+        <span class="sep">|</span>
+        <a href="tel:+94771234567"><i class="fa-solid fa-phone"></i> +94 77 123 4567</a>
+        <span class="sep">|</span>
+        <a href="mailto:info@deenthebookman.lk"><i class="fa-solid fa-envelope"></i> info@deenthebookman.lk</a>
+      </div>
+      <div class="topbar__account">
+        <a href="#">Login</a><span class="sep">|</span><a href="#">Register</a>
+        <a href="#" class="cart" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart__count" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <img class="logo__emblem" src="images/logo-emblem.png" alt="Deen The Bookman emblem" />
+        <div class="logo__text">
+          <span class="logo__deen">DEEN</span>
+          <span class="logo__divider"><i></i></span>
+          <span class="logo__name">THE BOOKMAN</span>
+          <span class="logo__tag">A LEGACY OF BOOKS</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <div class="drawer__head">
+          <img src="images/logo-emblem.png" alt="" />
+          <div><strong>Deen The Bookman</strong><span>A Legacy of Books &middot; Since 1983</span></div>
+          <button class="drawer__close" id="drawerClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <a href="#" class="nav__link active"><i class="fa-solid fa-house nav__icon"></i>Home</a>
+        <div class="nav__item">
+          <a href="#" class="nav__link"><i class="fa-solid fa-book nav__icon"></i>Books <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#">New Arrivals</a><a href="#">Best Sellers</a><a href="#">Featured</a><a href="#">Pre-Orders</a>
+          </div>
+        </div>
+        <div class="nav__item">
+          <a href="#" class="nav__link"><i class="fa-solid fa-layer-group nav__icon"></i>Categories <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#">Islamic Books</a><a href="#">Educational</a><a href="#">Children's Books</a><a href="#">Personal Development</a><a href="#">Lifestyle</a>
+          </div>
+        </div>
+        <a href="#about" class="nav__link"><i class="fa-solid fa-circle-info nav__icon"></i>About Us</a>
+        <a href="#" class="nav__link"><i class="fa-solid fa-newspaper nav__icon"></i>Blog</a>
+        <a href="#faq" class="nav__link"><i class="fa-solid fa-headset nav__icon"></i>Contact Us</a>
+        <div class="drawer__foot">
+          <div class="drawer__auth"><a href="#" class="btn btn--teal">Login</a><a href="#" class="btn btn--outline">Register</a></div>
+          <a href="tel:+94771234567"><i class="fa-solid fa-phone"></i> +94 77 123 4567</a>
+          <a href="https://wa.me/94771234567" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+          <p><i class="fa-solid fa-truck-fast"></i> Free delivery over LKR 5,000</p>
+        </div>
+      </nav>
+
+      <form class="search" id="searchForm" onsubmit="event.preventDefault(); document.getElementById('bestsellers').scrollIntoView({behavior:'smooth'}); this.querySelector('input').blur();">
+        <input type="search" placeholder="Search for books..." id="searchInput" enterkeyhint="search" />
+        <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <a href="#" class="icon-btn" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="badge" data-cart-count>0</span></a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="drawer-overlay" id="overlay"></div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__shelves"></div>
+
+    <button class="hero__arrow hero__arrow--prev" id="prevSlide" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="hero__arrow hero__arrow--next" id="nextSlide" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+
+    <div class="container hero__inner">
+      <div class="hero__slides">
+        <div class="slide active">
+          <p class="eyebrow">WELCOME TO DEEN THE BOOKMAN · SINCE 1983</p>
+          <h1>Discover Knowledge<br />for a <span>Better Tomorrow</span></h1>
+          <p class="lead">Explore a wide collection of Islamic, Educational and Inspirational Books at your fingertips.</p>
+          <a href="#bestsellers" class="btn btn--gold">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="slide">
+          <p class="eyebrow">NEW ARRIVALS EVERY WEEK</p>
+          <h1>Stories That<br />Shape <span>Young Minds</span></h1>
+          <p class="lead">Colourful, meaningful children's books that build values, curiosity and a lifelong love of reading.</p>
+          <a href="#bestsellers" class="btn btn--gold">Explore Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="slide">
+          <p class="eyebrow">LIMITED TIME OFFER</p>
+          <h1>Up to 30% Off<br />on <span>Best Sellers</span></h1>
+          <p class="lead">Grab timeless classics and inspiring reads at special prices — delivered islandwide.</p>
+          <a href="#bestsellers" class="btn btn--gold">Grab Deals <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="hero__art">
+        <div class="lantern">
+          <div class="lantern__top"></div>
+          <div class="lantern__body"><div class="lantern__glow"></div></div>
+          <div class="lantern__base"></div>
+        </div>
+        <div class="plant">
+          <span></span><span></span><span></span><span></span><span></span>
+          <div class="plant__pot"></div>
+        </div>
+        <div class="hero-book">
+          <div class="hero-book__spine"></div>
+          <div class="hero-book__cover">
+            <img class="hero-book__emblem" src="images/logo-emblem.png" alt="" />
+            <h3>DEEN<span class="hero-book__rule"><i></i></span>THE BOOKMAN</h3>
+            <small>— A LEGACY OF BOOKS —</small>
+            <div class="hero-book__ornament"></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="stack__book">Islamic Guidance <i class="fa-solid fa-star-of-life"></i></div>
+          <div class="stack__book">Personal Development <i class="fa-solid fa-star-of-life"></i></div>
+          <div class="stack__book">Children's Books <i class="fa-solid fa-star-of-life"></i></div>
+          <div class="stack__book">Lifestyle &amp; More <i class="fa-solid fa-star-of-life"></i></div>
+        </div>
+        <div class="table"></div>
+      </div>
+    </div>
+
+    <div class="hero__dots" id="dots"></div>
+    <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C360,140 720,0 1440,70 L1440,120 L0,120 Z"/></svg>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories container" id="categories">
+    <a href="#" class="cat"><i class="fa-solid fa-mosque"></i><span>Islamic Books</span><i class="fa-solid fa-chevron-right arrow"></i></a>
+    <a href="#" class="cat"><i class="fa-solid fa-graduation-cap"></i><span>Educational Books</span><i class="fa-solid fa-chevron-right arrow"></i></a>
+    <a href="#" class="cat"><i class="fa-solid fa-children"></i><span>Children's Books</span><i class="fa-solid fa-chevron-right arrow"></i></a>
+    <a href="#" class="cat"><i class="fa-solid fa-chart-line"></i><span>Personal Development</span><i class="fa-solid fa-chevron-right arrow"></i></a>
+    <a href="#" class="cat"><i class="fa-solid fa-heart"></i><span>Lifestyle</span><i class="fa-solid fa-chevron-right arrow"></i></a>
+    <a href="#" class="cat"><i class="fa-solid fa-gift"></i><span>Gifts &amp; More</span><i class="fa-solid fa-chevron-right arrow"></i></a>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features">
+    <div class="leaf leaf--left"></div><div class="leaf leaf--right"></div>
+    <div class="container features__inner">
+      <div class="feature"><i class="fa-solid fa-truck-fast"></i><div><strong>Fast &amp; Reliable Delivery</strong><span>Islandwide</span></div></div>
+      <div class="feature"><i class="fa-solid fa-shield-halved"></i><div><strong>Secure Online Payment</strong><span>100% Safe</span></div></div>
+      <div class="feature"><i class="fa-solid fa-headset"></i><div><strong>Dedicated Support</strong><span>Always Here</span></div></div>
+      <div class="feature"><i class="fa-solid fa-star"></i><div><strong>Trusted by Thousands</strong><span>Across Sri Lanka</span></div></div>
+    </div>
+  </section>
+
+  <!-- ===== BEST SELLERS ===== -->
+  <section class="bestsellers container" id="bestsellers">
+    <div class="bestsellers__intro reveal">
+      <span class="bar"></span>
+      <h2>Best Selling Books</h2>
+      <p>Timeless knowledge, in one place.</p>
+      <a href="#" class="btn btn--teal">View All Books <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="carousel">
+      <div class="carousel__track" id="track"></div>
+      <div class="carousel__nav">
+        <button id="carPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <button id="carNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAND ===== -->
+  <section class="stats">
+    <div class="container stats__inner">
+      <div class="stat reveal"><i class="fa-solid fa-landmark"></i><strong><span class="count" data-to="40">0</span>+</strong><span>Years of Trust</span></div>
+      <div class="stat reveal"><i class="fa-solid fa-book"></i><strong><span class="count" data-to="10000">0</span>+</strong><span>Book Titles</span></div>
+      <div class="stat reveal"><i class="fa-solid fa-face-smile"></i><strong><span class="count" data-to="50000">0</span>+</strong><span>Happy Readers</span></div>
+      <div class="stat reveal"><i class="fa-solid fa-map-location-dot"></i><strong><span class="count" data-to="25">0</span></strong><span>Districts Delivered</span></div>
+    </div>
+  </section>
+
+  <!-- ===== OUR LEGACY ===== -->
+  <section class="legacy container" id="about">
+    <div class="legacy__media reveal">
+      <div class="legacy__frame">
+        <img src="images/logo-emblem.png" alt="Deen The Bookman emblem" />
+      </div>
+      <div class="legacy__badge">
+        <strong>1983</strong>
+        <span>Serving readers<br />for generations</span>
+      </div>
+    </div>
+    <div class="legacy__content reveal">
+      <span class="bar"></span>
+      <p class="kicker">OUR STORY</p>
+      <h2>A Legacy of Books, <span>Built on Trust</span></h2>
+      <p>What began in 1983 as a small family bookshop has grown into one of Sri Lanka's most trusted names for Islamic, educational and inspirational books. For more than four decades, families, students, teachers and scholars have relied on us for authentic, carefully chosen titles.</p>
+      <p>Every book we sell is selected with care, sourced from reputable publishers and checked before it reaches your hands. Our promise is simple: honest prices, genuine books and service you can count on.</p>
+      <ul class="legacy__points">
+        <li><i class="fa-solid fa-certificate"></i><div><strong>100% Original Books</strong><span>Sourced directly from trusted publishers</span></div></li>
+        <li><i class="fa-solid fa-hand-holding-heart"></i><div><strong>Family-Run Since 1983</strong><span>Personal service that big stores can't match</span></div></li>
+        <li><i class="fa-solid fa-user-graduate"></i><div><strong>Expert Recommendations</strong><span>Ask us &mdash; we read what we sell</span></div></li>
+      </ul>
+      <a href="#" class="btn btn--teal">Read Our Story <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED COLLECTIONS ===== -->
+  <section class="collections container">
+    <div class="section-head reveal">
+      <p class="kicker">CURATED FOR YOU</p>
+      <h2>Featured Collections</h2>
+      <p>Hand-picked reading lists for every stage of life.</p>
+    </div>
+    <div class="collections__grid">
+      <a href="#" class="collection collection--teal reveal">
+        <span class="collection__tag">Most Loved</span>
+        <i class="fa-solid fa-moon"></i>
+        <h3>Ramadan &amp; Faith Essentials</h3>
+        <p>Quran, Seerah, du'a books and guides for a meaningful month.</p>
+        <span class="collection__link">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="#" class="collection collection--gold reveal">
+        <span class="collection__tag">Ages 3&ndash;12</span>
+        <i class="fa-solid fa-child-reaching"></i>
+        <h3>Little Readers' Corner</h3>
+        <p>Colourful stories that teach values, manners and a love of reading.</p>
+        <span class="collection__link">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="#" class="collection collection--cream reveal">
+        <span class="collection__tag">New Term</span>
+        <i class="fa-solid fa-school"></i>
+        <h3>Students &amp; Exam Success</h3>
+        <p>Study guides, reference books and skills for every grade.</p>
+        <span class="collection__link">Explore Collection <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="steps">
+    <div class="container">
+      <div class="section-head section-head--light reveal">
+        <p class="kicker">SIMPLE &amp; SAFE</p>
+        <h2>How Ordering Works</h2>
+        <p>From our shelves to your doorstep in four easy steps.</p>
+      </div>
+      <div class="steps__grid">
+        <div class="step reveal"><span class="step__num">01</span><i class="fa-solid fa-magnifying-glass"></i><h4>Browse &amp; Choose</h4><p>Search thousands of genuine titles by category or author.</p></div>
+        <div class="step reveal"><span class="step__num">02</span><i class="fa-solid fa-cart-plus"></i><h4>Place Your Order</h4><p>Checkout in minutes, or simply order through WhatsApp.</p></div>
+        <div class="step reveal"><span class="step__num">03</span><i class="fa-solid fa-box-open"></i><h4>Carefully Packed</h4><p>Every book is checked and packed securely to arrive in perfect condition.</p></div>
+        <div class="step reveal"><span class="step__num">04</span><i class="fa-solid fa-house-circle-check"></i><h4>Delivered to You</h4><p>Islandwide delivery &mdash; pay online or cash on delivery.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS (SAMPLE TEXT - replace with real customer reviews before going live) ===== -->
+  <section class="testimonials container">
+    <div class="section-head reveal">
+      <p class="kicker">WHAT READERS SAY</p>
+      <h2>Loved by Families Across Sri Lanka</h2>
+      <div class="rating-summary"><span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span> <strong>4.8 / 5</strong> average customer rating</div>
+    </div>
+    <div class="testi">
+      <div class="testi__track" id="testiTrack">
+        <figure class="testi__card">
+          <i class="fa-solid fa-quote-left testi__quote"></i>
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <blockquote>I've bought books from Deen The Bookman for years. Always genuine copies, fair prices and they remember what my family likes to read.</blockquote>
+          <figcaption><span class="avatar">F</span><div><strong>Fathima R.</strong><span>Colombo &middot; Verified Buyer</span></div></figcaption>
+        </figure>
+        <figure class="testi__card">
+          <i class="fa-solid fa-quote-left testi__quote"></i>
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <blockquote>Ordered children's books on WhatsApp and they arrived in Kandy within two days, beautifully packed. My kids love them!</blockquote>
+          <figcaption><span class="avatar">M</span><div><strong>Mohamed S.</strong><span>Kandy &middot; Verified Buyer</span></div></figcaption>
+        </figure>
+        <figure class="testi__card">
+          <i class="fa-solid fa-quote-left testi__quote"></i>
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <blockquote>Helpful staff who actually know their books. They recommended the perfect study guides for my exams.</blockquote>
+          <figcaption><span class="avatar">A</span><div><strong>Aisha N.</strong><span>Galle &middot; Verified Buyer</span></div></figcaption>
+        </figure>
+        <figure class="testi__card">
+          <i class="fa-solid fa-quote-left testi__quote"></i>
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+          <blockquote>A bookshop with real values. Great collection of Islamic books you can't find elsewhere, and quick support whenever I had a question.</blockquote>
+          <figcaption><span class="avatar">R</span><div><strong>Rizwan K.</strong><span>Kurunegala &middot; Verified Buyer</span></div></figcaption>
+        </figure>
+      </div>
+      <div class="testi__dots" id="testiDots"></div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="container">
+    <div class="cta reveal">
+      <div class="cta__book">
+        <div class="open-book"><span></span><span></span></div>
+        <div class="sparkles"></div>
+      </div>
+      <div class="cta__text">
+        <h2>Books That Inspire</h2>
+        <p>A Journey of Faith, Knowledge and Success</p>
+      </div>
+      <ul class="cta__list">
+        <li><i class="fa-solid fa-circle-check"></i> Premium Quality</li>
+        <li><i class="fa-solid fa-circle-check"></i> Affordable Prices</li>
+        <li><i class="fa-solid fa-circle-check"></i> Islandwide Delivery</li>
+      </ul>
+      <div class="cta__skyline"></div>
+      <a href="#bestsellers" class="btn btn--gold btn--lg">Start Shopping <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq container" id="faq">
+    <div class="faq__intro reveal">
+      <p class="kicker">GOT QUESTIONS?</p>
+      <h2>Frequently Asked Questions</h2>
+      <p>Can't find your answer? Our team is happy to help &mdash; just call or message us on WhatsApp.</p>
+      <div class="faq__contact">
+        <a href="tel:+94771234567"><i class="fa-solid fa-phone"></i> +94 77 123 4567</a>
+        <a href="https://wa.me/94771234567" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+    </div>
+    <div class="faq__list reveal">
+      <details open>
+        <summary>How long does delivery take?</summary>
+        <p>Orders within Colombo usually arrive in 1&ndash;2 working days, and islandwide orders in 2&ndash;4 working days. You'll receive a confirmation once your parcel is on its way.</p>
+      </details>
+      <details>
+        <summary>Do you offer Cash on Delivery?</summary>
+        <p>Yes. You can pay cash on delivery, by bank transfer, or securely online with Visa or Mastercard.</p>
+      </details>
+      <details>
+        <summary>Are all your books original?</summary>
+        <p>Absolutely. Every book is sourced from the original publisher or authorised distributors. We never sell photocopies or pirated editions.</p>
+      </details>
+      <details>
+        <summary>What if my book arrives damaged?</summary>
+        <p>Contact us within 7 days with a photo and we'll replace it or issue a full refund &mdash; no hassle.</p>
+      </details>
+      <details>
+        <summary>Can I order a book that isn't listed?</summary>
+        <p>Yes! Send us the title or author on WhatsApp and we'll do our best to source it for you.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== GUARANTEES & PAYMENTS ===== -->
+  <section class="assurance">
+    <div class="container assurance__inner">
+      <div class="assure"><i class="fa-solid fa-medal"></i><div><strong>Genuine Books</strong><span>100% original editions</span></div></div>
+      <div class="assure"><i class="fa-solid fa-rotate-left"></i><div><strong>Easy Replacement</strong><span>7-day damage guarantee</span></div></div>
+      <div class="assure"><i class="fa-solid fa-lock"></i><div><strong>Secure Checkout</strong><span>SSL encrypted payments</span></div></div>
+      <div class="assure"><i class="fa-solid fa-hand-holding-dollar"></i><div><strong>Cash on Delivery</strong><span>Pay when you receive</span></div></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#" class="logo logo--light">
+          <img class="logo__emblem" src="images/logo-emblem.png" alt="Deen The Bookman emblem" />
+          <div class="logo__text"><span class="logo__deen">DEEN</span><span class="logo__divider"><i></i></span><span class="logo__name">THE BOOKMAN</span><span class="logo__tag">A LEGACY OF BOOKS</span></div>
+        </a>
+        <p>A legacy of books since 1983 — your trusted destination for Islamic, educational and inspirational books across Sri Lanka.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div><h4>Quick Links</h4><a href="#">Home</a><a href="#">Books</a><a href="#about">About Us</a><a href="#">Blog</a><a href="#">Contact Us</a><a href="#">Shipping &amp; Returns</a><a href="#">Privacy Policy</a></div>
+      <div><h4>Categories</h4><a href="#">Islamic Books</a><a href="#">Educational</a><a href="#">Children's Books</a><a href="#">Personal Development</a><a href="#">Lifestyle</a></div>
+      <div>
+        <h4>Visit Us</h4>
+        <ul class="footer__contact">
+          <li><i class="fa-solid fa-location-dot"></i> 123 Main Street, Colombo, Sri Lanka</li>
+          <li><i class="fa-solid fa-clock"></i> Mon&ndash;Sat: 9.00 am &ndash; 8.00 pm</li>
+          <li><i class="fa-solid fa-phone"></i> +94 77 123 4567</li>
+        </ul>
+        <h4 class="mt">Newsletter</h4>
+        <p>Get new arrivals and offers in your inbox.</p>
+        <form class="newsletter" onsubmit="event.preventDefault(); showToast('Thanks for subscribing!'); this.reset();">
+          <input type="email" placeholder="Your email" required />
+          <button aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer__pay">
+      <span>We accept:</span>
+      <i class="fa-brands fa-cc-visa" title="Visa"></i>
+      <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+      <span class="pay-chip"><i class="fa-solid fa-building-columns"></i> Bank Transfer</span>
+      <span class="pay-chip"><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</span>
+      <span class="pay-secure"><i class="fa-solid fa-lock"></i> Secure &amp; encrypted checkout</span>
+    </div>
+    <div class="footer__bottom">© <span id="year"></span> Deen The Bookman. All rights reserved.</div>
+  </footer>
+
+  <!-- ===== MOBILE APP BOTTOM NAV ===== -->
+  <nav class="tabbar" aria-label="App navigation">
+    <a href="#" class="tab active" data-tab="home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="#categories" class="tab" data-tab="categories"><i class="fa-solid fa-layer-group"></i><span>Categories</span></a>
+    <button class="tab tab--search" id="tabSearch" aria-label="Search"><span class="tab__fab"><i class="fa-solid fa-magnifying-glass"></i></span></button>
+    <a href="#" class="tab" data-tab="cart"><i class="fa-solid fa-bag-shopping"></i><span>Cart</span><b class="tab__badge" data-cart-count>0</b></a>
+    <button class="tab" id="tabMenu"><i class="fa-solid fa-user"></i><span>Account</span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <a class="whatsapp" href="https://wa.me/94771234567" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>Need help? Chat with us</span></a>
+  <button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
